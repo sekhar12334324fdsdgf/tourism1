@@ -1,0 +1,87 @@
+/* HEADER */
+.header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 60px;
+  background: rgba(0,0,0,0.7);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  padding-left: 20px;
+  color: white;
+}
+
+/* MAIN CONTAINER */
+.dashboard {
+  margin-top: 60px; /* ✅ fix overlap with header */
+  background: #ffffff;
+  min-height: 100vh;
+}
+
+/* VIDEO SECTION */
+.video-section {
+  position: relative;
+  width: 100%;
+  height: 90vh;
+  overflow: hidden;
+}
+
+/* VIDEO */
+.background-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* OVERLAY TEXT (FIXED SINGLE VERSION) */
+.video-overlay {
+  position: absolute;
+  top: 9%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  text-align: center;
+  font-size: 32px;
+  font-weight: bold;
+}
+
+/* SECTIONS */
+.section {
+  padding: 20px;
+  color: white;
+}
+
+/* CARD ROW */
+.card-row {
+  display: flex;
+  gap: 48px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+}
+
+/* CARD */
+.card {
+  min-width: 250px;
+  background: #678dc3;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+/* CARD IMAGE */
+.card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 12px 12px 0 0;
+}
+
+/* CARD CONTENT */
+.card-content {
+  padding: 10px;
+}

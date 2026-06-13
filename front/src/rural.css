@@ -1,0 +1,44 @@
+.rural-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 25px;
+  padding: 30px;
+  background: #f5f7fa;
+}
+
+.rural-card {
+  position: relative;
+  height: 260px;
+  border-radius: 15px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.rural-card:hover {
+  transform: scale(1.05);
+}
+
+.rural-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.overlay {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+  color: white;
+}
+
+.overlay h3 {
+  margin: 0;
+}
+
+.overlay span {
+  color: #ffd369;
+  font-weight: bold;
+}

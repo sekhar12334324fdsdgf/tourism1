@@ -106,24 +106,32 @@ export default function Header() {
               )}
 
               {role === "host" && (
-                <>
-                  <p
-                    onClick={() =>
-                      navigate("/post-tourism")
-                    }
-                  >
-                    Post Tourism
-                  </p>
+  <>
+    <p
+      onClick={() =>
+        navigate("/post-tourism")
+      }
+    >
+      Post Tourism
+    </p>
 
-                  <p
-                    onClick={() =>
-                      navigate("/my-posts")
-                    }
-                  >
-                    Edit Details
-                  </p>
-                </>
-              )}
+    <p
+      onClick={() =>
+        navigate("/my-posts")
+      }
+    >
+      Edit Details
+    </p>
+
+    <p
+      onClick={() =>
+        navigate("/post-famous-site")
+      }
+    >
+      Post Famous Site
+    </p>
+  </>
+)}
 
               {!role && (
                 <p

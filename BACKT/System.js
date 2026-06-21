@@ -516,6 +516,183 @@ app.post('/hostreg', (req, res) => {
 });
 
 // ================= POST TOURISM (SINGLE TABLE) =================
+
+app.get(
+  "/host-famous-sites/:mobile",
+  (req, res) => {
+
+    const mobile = req.params.mobile;
+
+    db.query(
+      "SELECT * FROM famous_sites WHERE host_mobile=? ORDER BY id DESC",
+      [mobile],
+      (err, result) => {
+
+        if (err) {
+          console.log(err);
+          return res.status(500).json(err);
+        }
+
+        res.json(result);
+
+      }
+    );
+
+  }
+);
+
+app.delete(
+  "/famous-sites/:id",
+  (req, res) => {
+
+    const id = req.params.id;
+
+    db.query(
+      "DELETE FROM famous_sites WHERE id=?",
+      [id],
+      (err, result) => {
+
+        if (err) {
+          console.log(err);
+          return res.status(500).json(err);
+        }
+
+        res.json({
+          success: true,
+          message: "Deleted Successfully"
+        });
+
+      }
+    );
+
+  }
+);
+
+app.post(
+  "/post-famous-site",
+  (req, res) => {
+
+    const {
+
+      title,
+      description,
+      country,
+      state_region,
+      city,
+      category,
+      recognition_type,
+      image,
+      video,
+      map_link,
+      latitude,
+      longitude,
+      entry_fee,
+      best_time,
+      established_year,
+      visitors_per_year,
+
+      host_name,
+      host_mobile
+
+    } = req.body;
+
+    db.query(
+
+      `INSERT INTO famous_sites
+      (
+        title,
+        description,
+        country,
+        state_region,
+        city,
+        category,
+        recognition_type,
+        image,
+        video,
+        map_link,
+        latitude,
+        longitude,
+        entry_fee,
+        best_time,
+        established_year,
+        visitors_per_year,
+        host_name,
+        host_mobile
+      )
+      VALUES
+      (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
+
+      [
+
+        title,
+        description,
+        country,
+        state_region,
+        city,
+        category,
+        recognition_type,
+        image,
+        video,
+        map_link,
+        latitude,
+        longitude,
+        entry_fee,
+        best_time,
+        established_year,
+        visitors_per_year,
+        host_name,
+        host_mobile
+
+      ],
+
+      (err, result) => {
+
+        if (err) {
+
+          console.log(err);
+
+          return res
+            .status(500)
+            .json(err);
+
+        }
+
+        res.json({
+          success: true,
+          message:
+            "Famous Site Added Successfully"
+        });
+
+      }
+
+    );
+
+  }
+);
+
+app.delete("/tourism/:id", (req, res) => {
+
+  const { id } = req.params;
+
+  db.query(
+    "DELETE FROM tourism WHERE id=?",
+    [id],
+    (err) => {
+
+      if (err) {
+        return res.status(500).json({
+          error: "Delete Failed"
+        });
+      }
+
+      res.json({
+        success: true,
+        message: "Tourism Deleted Successfully"
+      });
+    }
+  );
+});
+
 // ================= POST TOURISM (SINGLE TABLE) =================
 app.post(
   "/post-tourism",

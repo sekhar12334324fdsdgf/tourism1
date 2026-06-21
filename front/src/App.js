@@ -17,6 +17,7 @@ import EditTourism from "./EditTourism";
 import BookingSuccess from "./BookingSuccess";
 import MyTourismPosts from "./MyTourismPosts";
 import FamousSiteDetails from "./FamousSiteDetails";
+import PostFamousSite from "./PostFamousSite";
 
 function App() {
   return (
@@ -38,6 +39,7 @@ function App() {
         <Route path="/my-bookings" element={<BookingList />} />
         <Route path="/booking-success" element={<BookingSuccess />} />
         <Route path="/famous-site/:id"element={<FamousSiteDetails />}/>
+        <Route path="/post-famous-site" element={<PostFamousSite/>}/>
 
 
 

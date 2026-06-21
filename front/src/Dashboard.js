@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import "./dashboard.css";
-import myvideo from "./daaa.mp4";
 import Header from "./Header";
 import Footer from "./Footer";
 import { useNavigate } from "react-router-dom";
@@ -44,15 +43,24 @@ function Dashboard() {
       </div>
 
       {/* VIDEO */}
-      <div className="video-section">
-        <video autoPlay loop muted playsInline className="background-video">
-          <source src={myvideo} type="video/mp4" />
-        </video>
+      
+<div className="video-section">
 
-        <div className="video-overlay">
-          <h6>Explore Incredible Destinations 🌍</h6>
-        </div>
-      </div>
+  <iframe
+    className="background-video"
+    src="https://www.youtube.com/embed/C6671CL5fFg?autoplay=1&mute=1&loop=1&playlist=C6671CL5fFg&controls=0"
+    title="TripGenie Tourism Video"
+    frameBorder="0"
+    allow="autoplay; encrypted-media"
+    allowFullScreen
+  ></iframe>
+
+  <div className="video-overlay">
+    <h1>Explore Incredible Destinations 🌍</h1>
+    <p>Discover Hidden Gems, Rural Tourism & Famous Sites</p>
+  </div>
+
+</div>
 
 <br/>
 <br/>
